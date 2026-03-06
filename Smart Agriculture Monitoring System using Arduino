@@ -1,0 +1,103 @@
+#include <LiquidCrystal.h>
+const int rs = 8, en = 9, d4 = 10, d5 = 11, d6 = 12, d7 = 13;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
+
+void setup() {
+  pinMode(4,OUTPUT);
+
+  
+    lcd.begin(16, 2);
+    lcd.clear();
+     lcd.setCursor(0, 0);
+       lcd.print("VISITER MONITERING");
+         delay(500);
+}
+void loop()
+{
+  float t= analogRead(A0);
+  t=((t/1023.0)*5.0)*100;
+
+  float s= analogRead(A1);
+  s=((s/1023.0)*5.0)*100;
+  
+  float h= analogRead(A2);
+  h=((h/1023.0)*5.0)*100;
+
+  float w= analogRead(A3);
+  w=((w/1023.0)*5.0)*100;
+  
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Te:");
+    lcd.print(t);
+    lcd.setCursor(8,0);
+    lcd.print("So:");
+    lcd.print(s);
+    lcd.setCursor(0, 1);
+    lcd.print("Hu:");
+    lcd.print(h);
+    lcd.setCursor(8,1);
+    lcd.print("wa:");
+    lcd.print(w);
+    delay(4000);
+      if(s>150){
+      digitalWrite(4,HIGH);
+    }
+    else{
+      digitalWrite(4,LOW);
+    }
+    if(t>=50){
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Temp High");
+      delay(1000);
+    }
+    else{
+      
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Temp Nor");
+      delay(1000);
+    }
+    if(w>=50){
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("wat lev High");
+      delay(1000);
+    }
+    else{
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Wat lev Nor");
+      delay(1000);
+    }
+    if(s>=50){
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Soi lev High");
+      delay(1000);
+    }
+    else{
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Soi lev Nor");
+    }
+    if(h>=50){
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Hum lev High");
+      delay(1000);
+    }
+    else{
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Hum lev Nor");
+      delay(1000);
+    }
+  
+}
+
+
+      
+
+      
